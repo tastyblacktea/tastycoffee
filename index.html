@@ -190,7 +190,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(430px, 1fr));
       gap: 20px;
-      margin-bottom: 40px;
+      margin-bottom: 48px;
     }
     .work-card {
       background: var(--card);
@@ -294,14 +294,130 @@
     .plat-joara { background: #0284c7; }
     .plat-default { background: #6f4e37; }
 
+    /* 방명록 섹션 */
+    .guestbook-section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+      margin-bottom: 24px;
+    }
+    .gb-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-bottom: 22px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+    }
+    .gb-form-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .gb-form input[type="text"] {
+      width: 220px;
+      max-width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-family: inherit;
+    }
+    .gb-form textarea {
+      width: 100%;
+      min-height: 80px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      resize: vertical;
+    }
+    .gb-form-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .gb-hint {
+      font-size: 0.8rem;
+      color: var(--sub);
+    }
+    .gb-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .gb-item {
+      background: #faf9f7;
+      border: 1px solid #ece8e3;
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .gb-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .gb-meta {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .gb-author {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--text);
+    }
+    .gb-date {
+      font-size: 0.78rem;
+      color: #8b949e;
+    }
+    .gb-content {
+      font-size: 0.92rem;
+      color: #374151;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .gb-reply {
+      margin-top: 12px;
+      padding: 12px 14px;
+      background: #f3ece7;
+      border-left: 3px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      font-size: 0.88rem;
+      color: #3b2a1e;
+    }
+    .gb-reply-head {
+      font-weight: 700;
+      font-size: 0.82rem;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .gb-reply-body {
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .gb-more-wrap {
+      text-align: center;
+      margin-top: 18px;
+    }
+
     .empty-state {
       grid-column: 1 / -1;
       text-align: center;
-      padding: 48px 20px;
+      padding: 40px 20px;
       background: var(--card);
       border: 1px dashed var(--border);
       border-radius: 16px;
       color: var(--sub);
+      font-size: 0.92rem;
     }
 
     /* 모달 공통 */
@@ -421,6 +537,8 @@
       .work-top { flex-direction: column; align-items: center; }
       .cover-wrap { width: 150px; height: 218px; }
       .platform-list { justify-content: center; }
+      .guestbook-section { padding: 20px 16px; }
+      .gb-form input[type="text"] { width: 100%; }
     }
   </style>
 </head>
@@ -456,6 +574,32 @@
     <div class="works-grid" id="worksGrid">
       <div class="empty-state">작품 목록을 불러오는 중입니다...</div>
     </div>
+
+    <!-- 방명록 섹션 -->
+    <section class="guestbook-section">
+      <div class="section-header" style="margin-bottom: 14px;">
+        <div class="section-title">💬 방명록 <span id="gbCount" style="font-size:0.9rem; color:var(--sub); font-weight:500;"></span></div>
+      </div>
+
+      <div class="gb-form">
+        <div class="gb-form-row">
+          <input type="text" id="gbAuthor" maxlength="30" placeholder="닉네임 (최대 30자)" />
+        </div>
+        <textarea id="gbContent" maxlength="500" placeholder="작품 감상이나 응원 메시지를 자유롭게 남겨주세요! (최대 500자)"></textarea>
+        <div class="error-msg" id="gbError" style="margin-top:0;"></div>
+        <div class="gb-form-footer">
+          <span class="gb-hint">로그인 없이 누구나 글을 남길 수 있습니다.</span>
+          <button class="btn btn-primary" id="gbSubmitBtn" onclick="submitGuestbook()">글 남기기</button>
+        </div>
+      </div>
+
+      <div class="gb-list" id="gbList">
+        <div style="text-align:center; color:var(--sub); padding:20px 0; font-size:0.9rem;">방명록을 불러오는 중입니다...</div>
+      </div>
+      <div class="gb-more-wrap" id="gbMoreWrap" style="display:none;">
+        <button class="btn btn-outline btn-sm" onclick="showMoreGuestbook()">이전 글 더 보기</button>
+      </div>
+    </section>
   </main>
 
   <footer>
@@ -577,6 +721,23 @@
     </div>
   </div>
 
+  <!-- 4. 관리자 방명록 답글 모달 -->
+  <div class="modal-backdrop" id="replyModal">
+    <div class="modal sm">
+      <h2>☕ 작가 답글 작성</h2>
+      <input type="hidden" id="replyTargetId" />
+      <div class="field">
+        <label id="replyTargetAuthor">방문자 글에 답글 남기기</label>
+        <textarea id="replyContent" placeholder="답글 내용을 입력하세요 (비우고 저장하면 답글이 삭제됩니다)"></textarea>
+      </div>
+      <div class="error-msg" id="replyError"></div>
+      <div class="modal-actions">
+        <button class="btn btn-light" onclick="closeModal('replyModal')">취소</button>
+        <button class="btn btn-primary" id="replySaveBtn" onclick="saveReply()">저장</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     // ========================================================
     // [필수 입력] Supabase Project Settings > API 값 2줄을 붙여넣으세요
@@ -588,6 +749,8 @@
     let currentUser = null;
     let cachedWorks = [];
     let cachedTools = [];
+    let cachedGuestbook = [];
+    let gbVisibleCount = 10;
 
     function escapeHtml(str) {
       return String(str || "")
@@ -603,6 +766,17 @@
       if (!u) return "";
       if (/^https?:\/\//i.test(u)) return u;
       return "https://" + u;
+    }
+
+    function formatDate(isoStr) {
+      if (!isoStr) return "";
+      const d = new Date(isoStr);
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const dd = String(d.getDate()).padStart(2, "0");
+      const hh = String(d.getHours()).padStart(2, "0");
+      const mi = String(d.getMinutes()).padStart(2, "0");
+      return `${yyyy}.${mm}.${dd} ${hh}:${mi}`;
     }
 
     function getPlatformClass(name) {
@@ -624,6 +798,7 @@
             ⚙️ <strong>Supabase 연결 설정이 필요합니다.</strong><br/>
             <code>index.html</code> 상단의 <code>SUPABASE_URL</code>과 <code>SUPABASE_ANON_KEY</code>를 입력해 주세요.
           </div>`;
+        document.getElementById("gbList").innerHTML = "";
         return;
       }
 
@@ -632,11 +807,13 @@
       const { data: { session } } = await supabaseClient.auth.getSession();
       currentUser = session ? session.user : null;
       updateAdminUI();
-      await loadWorks();
+      await Promise.all([loadWorks(), loadGuestbook()]);
       if (currentUser) await loadAdminTools();
     }
 
-    // 작품 목록 불러오기 (누구나 조회)
+    // ==========================
+    // 작품 목록 영역
+    // ==========================
     async function loadWorks() {
       const { data, error } = await supabaseClient
         .from("works")
@@ -703,7 +880,176 @@
       }).join("");
     }
 
-    // 관리자 전용 도구 불러오기 (로그인 시에만 접근 가능)
+    // ==========================
+    // 방명록 영역
+    // ==========================
+    async function loadGuestbook() {
+      const { data, error } = await supabaseClient
+        .from("guestbook")
+        .select("*")
+        .order("created_at", { ascending: false })
+        .limit(100);
+
+      if (error) {
+        document.getElementById("gbList").innerHTML = `<div style="text-align:center; color:#dc2626; font-size:0.88rem;">방명록을 불러오지 못했습니다. (Supabase에 guestbook 테이블을 생성했는지 확인해 주세요)</div>`;
+        return;
+      }
+      cachedGuestbook = data || [];
+      renderGuestbook();
+    }
+
+    function renderGuestbook() {
+      const list = document.getElementById("gbList");
+      const countEl = document.getElementById("gbCount");
+      const moreWrap = document.getElementById("gbMoreWrap");
+
+      countEl.textContent = cachedGuestbook.length > 0 ? `(${cachedGuestbook.length})` : "";
+
+      if (cachedGuestbook.length === 0) {
+        list.innerHTML = `<div style="text-align:center; color:var(--sub); padding:24px 0; font-size:0.9rem;">아직 남겨진 글이 없습니다. 첫 번째 방명록을 남겨보세요!</div>`;
+        moreWrap.style.display = "none";
+        return;
+      }
+
+      const visibleItems = cachedGuestbook.slice(0, gbVisibleCount);
+      list.innerHTML = visibleItems.map(g => {
+        const adminBtns = currentUser ? `
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-light btn-sm" onclick="openReplyModal('${g.id}')">${g.reply ? '답글 수정' : '답글'}</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteGuestbook('${g.id}')">삭제</button>
+          </div>` : "";
+
+        const replyHtml = g.reply ? `
+          <div class="gb-reply">
+            <div class="gb-reply-head">☕ 쿼카선생 답글 ${g.replied_at ? `<span style="font-weight:400; color:#8b6f5c; margin-left:4px;">${formatDate(g.replied_at)}</span>` : ""}</div>
+            <div class="gb-reply-body">${escapeHtml(g.reply)}</div>
+          </div>` : "";
+
+        return `
+          <div class="gb-item">
+            <div class="gb-item-head">
+              <div class="gb-meta">
+                <span class="gb-author">${escapeHtml(g.author)}</span>
+                <span class="gb-date">${formatDate(g.created_at)}</span>
+              </div>
+              ${adminBtns}
+            </div>
+            <div class="gb-content">${escapeHtml(g.content)}</div>
+            ${replyHtml}
+          </div>
+        `;
+      }).join("");
+
+      moreWrap.style.display = cachedGuestbook.length > gbVisibleCount ? "block" : "none";
+    }
+
+    function showMoreGuestbook() {
+      gbVisibleCount += 10;
+      renderGuestbook();
+    }
+
+    async function submitGuestbook() {
+      if (!supabaseClient) return;
+      const authorEl = document.getElementById("gbAuthor");
+      const contentEl = document.getElementById("gbContent");
+      const errEl = document.getElementById("gbError");
+      const btn = document.getElementById("gbSubmitBtn");
+
+      const author = authorEl.value.trim();
+      const content = contentEl.value.trim();
+      errEl.style.display = "none";
+
+      if (!author) {
+        errEl.textContent = "닉네임을 입력해 주세요.";
+        errEl.style.display = "block";
+        authorEl.focus();
+        return;
+      }
+      if (!content) {
+        errEl.textContent = "남기실 내용을 입력해 주세요.";
+        errEl.style.display = "block";
+        contentEl.focus();
+        return;
+      }
+
+      // 연속 도배 방지 (10초 쿨다운)
+      const lastPosted = Number(localStorage.getItem("gb_last_post") || 0);
+      if (!currentUser && Date.now() - lastPosted < 10000) {
+        errEl.textContent = "잠시 후 다시 작성해 주세요. (10초 간격 제한)";
+        errEl.style.display = "block";
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "등록 중...";
+      const { error } = await supabaseClient
+        .from("guestbook")
+        .insert([{ author, content }]);
+
+      btn.disabled = false;
+      btn.textContent = "글 남기기";
+
+      if (error) {
+        errEl.textContent = "등록 실패: " + error.message;
+        errEl.style.display = "block";
+        return;
+      }
+
+      localStorage.setItem("gb_last_post", String(Date.now()));
+      contentEl.value = "";
+      await loadGuestbook();
+    }
+
+    function openReplyModal(id) {
+      const g = cachedGuestbook.find(item => item.id === id);
+      if (!g) return;
+      document.getElementById("replyError").style.display = "none";
+      document.getElementById("replyTargetId").value = g.id;
+      document.getElementById("replyTargetAuthor").textContent = `'${g.author}'님의 글에 답글 남기기`;
+      document.getElementById("replyContent").value = g.reply || "";
+      openModal("replyModal");
+      setTimeout(() => document.getElementById("replyContent").focus(), 50);
+    }
+
+    async function saveReply() {
+      const id = document.getElementById("replyTargetId").value;
+      const reply = document.getElementById("replyContent").value.trim();
+      const errEl = document.getElementById("replyError");
+      const btn = document.getElementById("replySaveBtn");
+
+      btn.disabled = true;
+      btn.textContent = "저장 중...";
+      const { error } = await supabaseClient
+        .from("guestbook")
+        .update({ reply, replied_at: reply ? new Date().toISOString() : null })
+        .eq("id", id);
+
+      btn.disabled = false;
+      btn.textContent = "저장";
+
+      if (error) {
+        errEl.textContent = "답글 저장 실패: " + error.message;
+        errEl.style.display = "block";
+        return;
+      }
+
+      closeModal("replyModal");
+      await loadGuestbook();
+    }
+
+    async function deleteGuestbook(id) {
+      const g = cachedGuestbook.find(item => item.id === id);
+      if (!g) return;
+      if (!confirm(`'${g.author}'님의 방명록 글을 삭제하시겠습니까?`)) return;
+
+      const { error } = await supabaseClient.from("guestbook").delete().eq("id", id);
+      if (error) return alert("삭제 실패: " + error.message);
+      await loadGuestbook();
+    }
+
+    // ==========================
+    // 관리자 전용 도구 영역
+    // ==========================
     async function loadAdminTools() {
       const { data, error } = await supabaseClient
         .from("admin_tools")
@@ -762,6 +1108,7 @@
         cachedTools = [];
         updateAdminUI();
         renderWorks();
+        renderGuestbook();
       } else {
         document.getElementById("loginError").style.display = "none";
         document.getElementById("loginPw").value = "";
@@ -798,6 +1145,7 @@
       closeModal("loginModal");
       updateAdminUI();
       renderWorks();
+      renderGuestbook();
       await loadAdminTools();
     }
 
@@ -879,7 +1227,6 @@
         return;
       }
 
-      // 다중 링크 수집
       const links = [];
       document.querySelectorAll("#linkRowsContainer .link-row").forEach(row => {
         const p = row.querySelector(".plat-name").value.trim();
@@ -894,7 +1241,6 @@
       let cover_url = document.getElementById("workExistingCoverUrl").value;
       let cover_path = document.getElementById("workExistingCoverPath").value;
 
-      // 새 표지 파일이 선택된 경우 Supabase Storage에 업로드
       if (fileInput.files && fileInput.files[0]) {
         const file = fileInput.files[0];
         const ext = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -912,7 +1258,6 @@
           return;
         }
 
-        // 기존 업로드 표지가 있었다면 용량 정리를 위해 삭제
         if (cover_path) {
           await supabaseClient.storage.from("covers").remove([cover_path]);
         }
