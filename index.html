@@ -185,6 +185,115 @@
     .admin-mini-btn:hover { background: rgba(255,255,255,0.2); }
     .admin-mini-btn.del:hover { background: var(--danger); color: #fff; }
 
+    /* 관리자 펼침 메모장 */
+    .admin-memo-divider {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+    }
+    .memo-drawer-bar {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid #475569;
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.15s;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .memo-drawer-bar:hover { background: rgba(255,255,255,0.1); }
+    .memo-drawer-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: #f8fafc;
+    }
+    .memo-count-badge {
+      background: #475569;
+      color: #e2e8f0;
+      font-size: 0.76rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .memo-toggle-hint {
+      font-size: 0.8rem;
+      color: #94a3b8;
+      font-weight: 500;
+    }
+    .memo-drawer-body {
+      display: none;
+      margin-top: 14px;
+    }
+    .memo-drawer-body.open { display: block; }
+    .memo-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
+    }
+    .memo-card {
+      background: var(--admin-card);
+      border: 1px solid #475569;
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .memo-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .memo-card-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #f8fafc;
+      word-break: break-word;
+    }
+    .memo-card-date {
+      font-size: 0.74rem;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+    .memo-card-content {
+      font-size: 0.86rem;
+      color: #e2e8f0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 180px;
+      overflow-y: auto;
+      line-height: 1.5;
+    }
+    .memo-thumbs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .memo-thumb {
+      width: 68px;
+      height: 68px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid #64748b;
+      cursor: zoom-in;
+      transition: transform 0.15s, border-color 0.15s;
+      background: #1e293b;
+    }
+    .memo-thumb:hover {
+      transform: scale(1.05);
+      border-color: #f8fafc;
+    }
+
     /* 작품 그리드 */
     .works-grid {
       display: grid;
@@ -425,7 +534,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.5);
+      background: rgba(0,0,0,0.55);
       align-items: center;
       justify-content: center;
       z-index: 100;
@@ -437,7 +546,7 @@
       padding: 26px;
       border-radius: 16px;
       width: 100%;
-      max-width: 520px;
+      max-width: 540px;
       max-height: 90vh;
       overflow-y: auto;
       box-shadow: 0 12px 30px rgba(0,0,0,0.22);
@@ -465,7 +574,7 @@
       font-size: 0.92rem;
       font-family: inherit;
     }
-    .field textarea { min-height: 76px; resize: vertical; }
+    .field textarea { min-height: 86px; resize: vertical; }
 
     /* 표지 업로드 미리보기 */
     .cover-upload-box {
@@ -492,6 +601,75 @@
       text-align: center;
     }
     .cover-preview img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* 메모 스크린샷 업로드 & 붙여넣기 영역 */
+    .memo-dropzone {
+      background: #f8fafc;
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .memo-dropzone.dragover {
+      border-color: var(--accent);
+      background: #f3ece7;
+    }
+    .memo-preview-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+      justify-content: flex-start;
+    }
+    .memo-preview-item {
+      position: relative;
+      width: 84px;
+      height: 84px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+      background: #e2e8f0;
+    }
+    .memo-preview-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .memo-preview-del {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(220, 38, 38, 0.9);
+      color: #fff;
+      border: none;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    /* 스크린샷 전체화면 확대 보기 모달 */
+    .zoom-modal-box {
+      position: relative;
+      max-width: 92vw;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .zoom-modal-box img {
+      max-width: 92vw;
+      max-height: 84vh;
+      border-radius: 10px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+      background: #fff;
+    }
 
     /* 다중 링크 입력 줄 */
     .link-row {
@@ -539,6 +717,7 @@
       .platform-list { justify-content: center; }
       .guestbook-section { padding: 20px 16px; }
       .gb-form input[type="text"] { width: 100%; }
+      .memo-list { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -557,6 +736,22 @@
         <button class="btn btn-light btn-sm" onclick="openToolModal()">+ 바로가기 추가</button>
       </div>
       <div class="admin-grid" id="adminGrid"></div>
+
+      <!-- 바로가기 아래 펼침 메뉴: 관리자 전용 메모장 -->
+      <div class="admin-memo-divider">
+        <div class="memo-drawer-bar" onclick="toggleMemoDrawer()">
+          <div class="memo-drawer-left">
+            <span>📝 관리자 전용 메모장</span>
+            <span class="memo-count-badge" id="memoCountBadge">0</span>
+            <span class="memo-toggle-hint" id="memoToggleHint">▼ 펼치기</span>
+          </div>
+          <button type="button" class="btn btn-light btn-sm" onclick="event.stopPropagation(); openMemoModal()">+ 새 메모</button>
+        </div>
+
+        <div class="memo-drawer-body" id="memoDrawerBody">
+          <div class="memo-list" id="memoList"></div>
+        </div>
+      </div>
     </section>
 
     <!-- 일반 방문자용 쿼카선생 작가 소개 -->
@@ -738,6 +933,46 @@
     </div>
   </div>
 
+  <!-- 5. 관리자 메모 추가 / 수정 모달 (스크린샷 붙여넣기 & 다중 업로드) -->
+  <div class="modal-backdrop" id="memoModal">
+    <div class="modal">
+      <h2 id="memoModalTitle">📝 새 메모 작성</h2>
+      <input type="hidden" id="memoId" />
+      <div class="field">
+        <label>메모 제목</label>
+        <input type="text" id="memoTitle" placeholder="예: 서버 접속 계정 메모 / 아이디 기록" />
+      </div>
+      <div class="field">
+        <label>메모 내용</label>
+        <textarea id="memoContent" style="min-height:110px;" placeholder="기록할 내용을 적거나, 화면 캡처 후 여기서 바로 Ctrl+V를 눌러 스크린샷을 붙여넣으세요."></textarea>
+      </div>
+      <div class="field">
+        <label>스크린샷 첨부 (여러 장 가능 · 관리자만 열람 가능)</label>
+        <div class="memo-dropzone" id="memoDropzone">
+          <div style="font-size:0.84rem; color:#475569; margin-bottom:8px;">
+            📋 캡처 후 <strong>Ctrl + V</strong> 붙여넣기, 파일을 여기로 드래그, 또는 버튼으로 선택
+          </div>
+          <input type="file" id="memoFileInput" accept="image/*" multiple style="display:none;" onchange="handleMemoFiles(this.files)" />
+          <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('memoFileInput').click()">📷 이미지 파일 선택</button>
+          <div class="memo-preview-grid" id="memoPreviewGrid"></div>
+        </div>
+      </div>
+      <div class="error-msg" id="memoError"></div>
+      <div class="modal-actions">
+        <button class="btn btn-light" onclick="closeModal('memoModal')">취소</button>
+        <button class="btn btn-primary" id="memoSaveBtn" onclick="saveMemo()">저장</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. 스크린샷 확대 보기 라이트박스 -->
+  <div class="modal-backdrop" id="imgZoomModal" onclick="closeModal('imgZoomModal')">
+    <div class="zoom-modal-box" onclick="event.stopPropagation()">
+      <img id="imgZoomTarget" src="" alt="스크린샷 확대 보기" />
+      <button type="button" class="btn btn-light btn-sm" onclick="closeModal('imgZoomModal')">닫기 (ESC)</button>
+    </div>
+  </div>
+
   <script>
     // ========================================================
     // [필수 입력] Supabase Project Settings > API 값 2줄을 붙여넣으세요
@@ -750,7 +985,14 @@
     let cachedWorks = [];
     let cachedTools = [];
     let cachedGuestbook = [];
+    let cachedMemos = [];
     let gbVisibleCount = 10;
+    let isMemoDrawerOpen = false;
+
+    // 메모 모달 임시 이미지 상태
+    let memoExistingImages = []; // [{ path, signedUrl }]
+    let memoPendingFiles = [];   // [{ file, previewUrl }]
+    let memoRemovedPaths = [];   // [path]
 
     function escapeHtml(str) {
       return String(str || "")
@@ -792,6 +1034,8 @@
 
     // 초기화
     async function init() {
+      setupMemoPasteAndDrop();
+
       if (SUPABASE_URL.includes("여기에_") || SUPABASE_ANON_KEY.includes("여기에_")) {
         document.getElementById("worksGrid").innerHTML = `
           <div class="empty-state">
@@ -808,7 +1052,9 @@
       currentUser = session ? session.user : null;
       updateAdminUI();
       await Promise.all([loadWorks(), loadGuestbook()]);
-      if (currentUser) await loadAdminTools();
+      if (currentUser) {
+        await Promise.all([loadAdminTools(), loadAdminMemos()]);
+      }
     }
 
     // ==========================
@@ -891,7 +1137,7 @@
         .limit(100);
 
       if (error) {
-        document.getElementById("gbList").innerHTML = `<div style="text-align:center; color:#dc2626; font-size:0.88rem;">방명록을 불러오지 못했습니다. (Supabase에 guestbook 테이블을 생성했는지 확인해 주세요)</div>`;
+        document.getElementById("gbList").innerHTML = `<div style="text-align:center; color:#dc2626; font-size:0.88rem;">방명록을 불러오지 못했습니다.</div>`;
         return;
       }
       cachedGuestbook = data || [];
@@ -972,7 +1218,6 @@
         return;
       }
 
-      // 연속 도배 방지 (10초 쿨다운)
       const lastPosted = Number(localStorage.getItem("gb_last_post") || 0);
       if (!currentUser && Date.now() - lastPosted < 10000) {
         errEl.textContent = "잠시 후 다시 작성해 주세요. (10초 간격 제한)";
@@ -1082,6 +1327,302 @@
       `).join("");
     }
 
+    // ==========================
+    // 관리자 전용 펼침 메모장 영역
+    // ==========================
+    function toggleMemoDrawer(forceOpen = null) {
+      isMemoDrawerOpen = forceOpen !== null ? forceOpen : !isMemoDrawerOpen;
+      const body = document.getElementById("memoDrawerBody");
+      const hint = document.getElementById("memoToggleHint");
+      if (isMemoDrawerOpen) {
+        body.classList.add("open");
+        hint.textContent = "▲ 접기";
+      } else {
+        body.classList.remove("open");
+        hint.textContent = "▼ 펼치기";
+      }
+    }
+
+    async function loadAdminMemos() {
+      const { data, error } = await supabaseClient
+        .from("admin_memos")
+        .select("*")
+        .order("updated_at", { ascending: false })
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        document.getElementById("memoList").innerHTML = `<div style="color:#fca5a5; font-size:0.86rem;">메모장을 불러오지 못했습니다. (Supabase에 admin_memos 테이블을 생성했는지 확인해 주세요)</div>`;
+        return;
+      }
+
+      const rows = data || [];
+      // 비공개 버킷 이미지에 대해 임시 보안 URL(1시간 유효) 발급
+      cachedMemos = await Promise.all(rows.map(async m => {
+        const imgs = Array.isArray(m.images) ? m.images : [];
+        const resolvedImages = await Promise.all(imgs.map(async img => {
+          if (!img || !img.path) return null;
+          const { data: signedData } = await supabaseClient.storage
+            .from("admin_memos")
+            .createSignedUrl(img.path, 3600);
+          return signedData ? { path: img.path, signedUrl: signedData.signedUrl } : null;
+        }));
+        return { ...m, resolvedImages: resolvedImages.filter(Boolean) };
+      }));
+
+      renderAdminMemos();
+    }
+
+    function renderAdminMemos() {
+      const badge = document.getElementById("memoCountBadge");
+      const list = document.getElementById("memoList");
+      badge.textContent = String(cachedMemos.length);
+
+      if (cachedMemos.length === 0) {
+        list.innerHTML = `<div style="color:#94a3b8; font-size:0.88rem; padding:10px 4px;">저장된 메모가 없습니다. 우측의 <b>+ 새 메모</b> 버튼을 눌러 메모나 스크린샷을 기록해 보세요.</div>`;
+        return;
+      }
+
+      list.innerHTML = cachedMemos.map(m => {
+        const thumbsHtml = m.resolvedImages.length > 0
+          ? `<div class="memo-thumbs">${m.resolvedImages.map(img => `
+              <img class="memo-thumb" src="${escapeHtml(img.signedUrl)}" alt="첨부 스크린샷" onclick="openZoomImage('${escapeHtml(img.signedUrl)}')" title="클릭하면 크게 봅니다" />
+            `).join("")}</div>`
+          : "";
+
+        return `
+          <div class="memo-card">
+            <div>
+              <div class="memo-card-head">
+                <div>
+                  <div class="memo-card-title">${escapeHtml(m.title)}</div>
+                  <div class="memo-card-date">${formatDate(m.updated_at || m.created_at)}</div>
+                </div>
+                <div style="display:flex; gap:5px; flex-shrink:0;">
+                  <button class="admin-mini-btn" onclick="openMemoModal('${m.id}')">수정</button>
+                  <button class="admin-mini-btn del" onclick="deleteMemo('${m.id}')">삭제</button>
+                </div>
+              </div>
+              ${m.content ? `<div class="memo-card-content" style="margin-top:10px;">${escapeHtml(m.content)}</div>` : ""}
+              ${thumbsHtml}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function setupMemoPasteAndDrop() {
+      const modal = document.getElementById("memoModal");
+      const dropzone = document.getElementById("memoDropzone");
+
+      // 모달이 열려 있을 때 Ctrl+V 이미지 붙여넣기 지원
+      modal.addEventListener("paste", e => {
+        const items = e.clipboardData && e.clipboardData.items;
+        if (!items) return;
+        const pastedImages = [];
+        for (let i = 0; i < items.length; i++) {
+          if (items[i].type && items[i].type.startsWith("image/")) {
+            const file = items[i].getAsFile();
+            if (file) pastedImages.push(file);
+          }
+        }
+        if (pastedImages.length > 0) {
+          e.preventDefault();
+          handleMemoFiles(pastedImages);
+        }
+      });
+
+      // 드래그 앤 드롭 지원
+      dropzone.addEventListener("dragover", e => {
+        e.preventDefault();
+        dropzone.classList.add("dragover");
+      });
+      dropzone.addEventListener("dragleave", () => {
+        dropzone.classList.remove("dragover");
+      });
+      dropzone.addEventListener("drop", e => {
+        e.preventDefault();
+        dropzone.classList.remove("dragover");
+        if (e.dataTransfer && e.dataTransfer.files) {
+          handleMemoFiles(e.dataTransfer.files);
+        }
+      });
+    }
+
+    function handleMemoFiles(fileList) {
+      if (!fileList || fileList.length === 0) return;
+      for (let i = 0; i < fileList.length; i++) {
+        const file = fileList[i];
+        if (!file.type.startsWith("image/")) continue;
+        memoPendingFiles.push({
+          file,
+          previewUrl: URL.createObjectURL(file)
+        });
+      }
+      document.getElementById("memoFileInput").value = "";
+      renderMemoPreviewGrid();
+    }
+
+    function removeExistingMemoImage(index) {
+      const removed = memoExistingImages.splice(index, 1)[0];
+      if (removed && removed.path) {
+        memoRemovedPaths.push(removed.path);
+      }
+      renderMemoPreviewGrid();
+    }
+
+    function removePendingMemoImage(index) {
+      const removed = memoPendingFiles.splice(index, 1)[0];
+      if (removed && removed.previewUrl) {
+        URL.revokeObjectURL(removed.previewUrl);
+      }
+      renderMemoPreviewGrid();
+    }
+
+    function renderMemoPreviewGrid() {
+      const grid = document.getElementById("memoPreviewGrid");
+      const existingHtml = memoExistingImages.map((img, idx) => `
+        <div class="memo-preview-item">
+          <img src="${escapeHtml(img.signedUrl)}" alt="기존 스크린샷" />
+          <button type="button" class="memo-preview-del" onclick="removeExistingMemoImage(${idx})" title="삭제">×</button>
+        </div>
+      `).join("");
+
+      const pendingHtml = memoPendingFiles.map((item, idx) => `
+        <div class="memo-preview-item">
+          <img src="${escapeHtml(item.previewUrl)}" alt="새 스크린샷" />
+          <button type="button" class="memo-preview-del" onclick="removePendingMemoImage(${idx})" title="삭제">×</button>
+        </div>
+      `).join("");
+
+      grid.innerHTML = existingHtml + pendingHtml;
+    }
+
+    function openMemoModal(id = null) {
+      document.getElementById("memoError").style.display = "none";
+      memoPendingFiles.forEach(p => URL.revokeObjectURL(p.previewUrl));
+      memoPendingFiles = [];
+      memoRemovedPaths = [];
+      memoExistingImages = [];
+
+      if (id) {
+        const m = cachedMemos.find(item => item.id === id);
+        if (!m) return;
+        document.getElementById("memoModalTitle").textContent = "📝 메모 수정";
+        document.getElementById("memoId").value = m.id;
+        document.getElementById("memoTitle").value = m.title || "";
+        document.getElementById("memoContent").value = m.content || "";
+        memoExistingImages = [...m.resolvedImages];
+      } else {
+        document.getElementById("memoModalTitle").textContent = "📝 새 메모 작성";
+        document.getElementById("memoId").value = "";
+        document.getElementById("memoTitle").value = "";
+        document.getElementById("memoContent").value = "";
+      }
+
+      renderMemoPreviewGrid();
+      openModal("memoModal");
+      setTimeout(() => document.getElementById("memoTitle").focus(), 50);
+    }
+
+    async function saveMemo() {
+      const id = document.getElementById("memoId").value;
+      let title = document.getElementById("memoTitle").value.trim();
+      const content = document.getElementById("memoContent").value.trim();
+      const errEl = document.getElementById("memoError");
+      const btn = document.getElementById("memoSaveBtn");
+
+      if (!title && !content && memoExistingImages.length === 0 && memoPendingFiles.length === 0) {
+        errEl.textContent = "제목, 내용 또는 스크린샷 중 하나 이상을 입력해 주세요.";
+        errEl.style.display = "block";
+        return;
+      }
+      if (!title) {
+        title = `메모 (${formatDate(new Date().toISOString())})`;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "저장 중...";
+      errEl.style.display = "none";
+
+      // 새 스크린샷 파일들 비공개 버킷에 업로드
+      const uploadedPaths = [];
+      for (const item of memoPendingFiles) {
+        const file = item.file;
+        const mimeExt = (file.type && file.type.split("/")[1]) || "png";
+        const nameExt = file.name && file.name.includes(".") ? file.name.split(".").pop() : mimeExt;
+        const ext = String(nameExt).toLowerCase().replace(/[^a-z0-9]/g, "") || "png";
+        const newPath = `memo_${Date.now()}_${Math.random().toString(36).slice(2, 7)}.${ext}`;
+
+        const { error: uploadErr } = await supabaseClient.storage
+          .from("admin_memos")
+          .upload(newPath, file, { upsert: true });
+
+        if (uploadErr) {
+          errEl.textContent = "스크린샷 업로드 실패: " + uploadErr.message;
+          errEl.style.display = "block";
+          btn.disabled = false;
+          btn.textContent = "저장";
+          return;
+        }
+        uploadedPaths.push({ path: newPath });
+      }
+
+      const finalImages = [
+        ...memoExistingImages.map(img => ({ path: img.path })),
+        ...uploadedPaths
+      ];
+
+      const payload = {
+        title,
+        content,
+        images: finalImages,
+        updated_at: new Date().toISOString()
+      };
+
+      const { error: dbErr } = id
+        ? await supabaseClient.from("admin_memos").update(payload).eq("id", id)
+        : await supabaseClient.from("admin_memos").insert([payload]);
+
+      btn.disabled = false;
+      btn.textContent = "저장";
+
+      if (dbErr) {
+        errEl.textContent = "메모 저장 실패: " + dbErr.message;
+        errEl.style.display = "block";
+        return;
+      }
+
+      if (memoRemovedPaths.length > 0) {
+        await supabaseClient.storage.from("admin_memos").remove(memoRemovedPaths);
+      }
+
+      memoPendingFiles.forEach(p => URL.revokeObjectURL(p.previewUrl));
+      memoPendingFiles = [];
+      closeModal("memoModal");
+      toggleMemoDrawer(true);
+      await loadAdminMemos();
+    }
+
+    async function deleteMemo(id) {
+      const m = cachedMemos.find(item => item.id === id);
+      if (!m) return;
+      if (!confirm(`'${m.title}' 메모를 삭제하시겠습니까?`)) return;
+
+      const { error } = await supabaseClient.from("admin_memos").delete().eq("id", id);
+      if (error) return alert("삭제 실패: " + error.message);
+
+      const paths = m.resolvedImages.map(img => img.path).filter(Boolean);
+      if (paths.length > 0) {
+        await supabaseClient.storage.from("admin_memos").remove(paths);
+      }
+      await loadAdminMemos();
+    }
+
+    function openZoomImage(url) {
+      document.getElementById("imgZoomTarget").src = url;
+      openModal("imgZoomModal");
+    }
+
     // UI 상태 전환
     function updateAdminUI() {
       const panel = document.getElementById("admin-panel");
@@ -1106,6 +1647,7 @@
         await supabaseClient.auth.signOut();
         currentUser = null;
         cachedTools = [];
+        cachedMemos = [];
         updateAdminUI();
         renderWorks();
         renderGuestbook();
@@ -1146,7 +1688,7 @@
       updateAdminUI();
       renderWorks();
       renderGuestbook();
-      await loadAdminTools();
+      await Promise.all([loadAdminTools(), loadAdminMemos()]);
     }
 
     // 작품 추가/수정 모달
@@ -1367,6 +1909,10 @@
 
     function openModal(id) { document.getElementById(id).classList.add("open"); }
     function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") closeModal("imgZoomModal");
+    });
 
     init();
   </script>
