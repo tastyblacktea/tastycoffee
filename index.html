@@ -40,7 +40,7 @@
       align-items: center;
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 30;
     }
     .brand {
       font-size: 1.2rem;
@@ -49,6 +49,12 @@
       display: flex;
       align-items: center;
       gap: 8px;
+    }
+    .brand img {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      object-fit: cover;
     }
     .admin-btn {
       background: transparent;
@@ -68,12 +74,70 @@
       border-color: var(--accent);
     }
 
+    /* 관리자 상단 탭 바 */
+    .admin-tab-bar {
+      display: none;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 61px;
+      z-index: 25;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    }
+    .admin-tab-bar.visible {
+      display: block;
+    }
+    .admin-tab-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+    }
+    .admin-tab-btn {
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      padding: 13px 16px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--sub);
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.15s, border-color 0.15s, background 0.15s;
+    }
+    .admin-tab-btn:hover {
+      color: var(--accent);
+      background: #faf8f6;
+    }
+    .admin-tab-btn.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+      font-weight: 700;
+    }
+    .tab-badge {
+      background: #f3ece7;
+      color: var(--accent);
+      font-size: 0.74rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
     main {
       max-width: 1020px;
       width: 100%;
       margin: 0 auto;
-      padding: 36px 20px;
+      padding: 32px 20px 44px;
       flex: 1;
+    }
+
+    .tab-section.hidden {
+      display: none !important;
     }
 
     /* 작가 소개 배너 */
@@ -81,8 +145,8 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 36px 28px;
-      margin-bottom: 36px;
+      padding: 34px 28px;
+      margin-bottom: 32px;
       text-align: center;
       box-shadow: 0 2px 8px rgba(0,0,0,0.03);
     }
@@ -114,6 +178,11 @@
       align-items: center;
       gap: 8px;
     }
+    .drag-tip {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: #94a3b8;
+    }
 
     /* 버튼 공통 */
     .btn {
@@ -133,18 +202,17 @@
     .btn-danger { background: #fee2e2; color: var(--danger); }
     .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
 
-    /* 관리자 전용 워크스페이스 */
-    #admin-panel {
-      display: none;
+    /* 관리자 다크 패널 공통 (Work Space / Memo) */
+    .admin-dark-panel {
       background: var(--admin-bg);
       color: #f8fafc;
       border-radius: 18px;
       padding: 26px;
-      margin-bottom: 36px;
       box-shadow: 0 10px 25px rgba(15, 23, 42, 0.15);
     }
-    #admin-panel.visible { display: block; }
-    #admin-panel .section-title { color: #f8fafc; }
+    .admin-dark-panel .section-title { color: #f8fafc; }
+
+    /* Work Space 그리드 */
     .admin-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
@@ -158,9 +226,11 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: background 0.15s, transform 0.15s;
+      cursor: grab;
+      transition: background 0.15s, transform 0.15s, opacity 0.15s, outline 0.1s;
     }
     .admin-card-wrap:hover { background: #3e4c63; transform: translateY(-2px); }
+    .admin-card-wrap:active { cursor: grabbing; }
     .admin-card-link {
       text-decoration: none;
       color: #f8fafc;
@@ -171,10 +241,17 @@
     .admin-card-link p { font-size: 0.82rem; color: #cbd5e1; }
     .admin-card-actions {
       display: flex;
-      justify-content: flex-end;
+      justify-content: space-between;
+      align-items: center;
       gap: 6px;
       border-top: 1px solid rgba(255,255,255,0.08);
       padding-top: 8px;
+    }
+    .grip-label {
+      font-size: 0.76rem;
+      color: #94a3b8;
+      user-select: none;
+      letter-spacing: 1px;
     }
     .admin-mini-btn {
       background: rgba(255,255,255,0.1);
@@ -188,53 +265,7 @@
     .admin-mini-btn:hover { background: rgba(255,255,255,0.2); }
     .admin-mini-btn.del:hover { background: var(--danger); color: #fff; }
 
-    /* 관리자 펼침 메모장 */
-    .admin-memo-divider {
-      margin-top: 22px;
-      padding-top: 18px;
-      border-top: 1px solid rgba(255,255,255,0.12);
-    }
-    .memo-drawer-bar {
-      background: rgba(255,255,255,0.06);
-      border: 1px solid #475569;
-      border-radius: 12px;
-      padding: 12px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      cursor: pointer;
-      user-select: none;
-      transition: background 0.15s;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .memo-drawer-bar:hover { background: rgba(255,255,255,0.1); }
-    .memo-drawer-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 700;
-      font-size: 0.98rem;
-      color: #f8fafc;
-    }
-    .memo-count-badge {
-      background: #475569;
-      color: #e2e8f0;
-      font-size: 0.76rem;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-weight: 600;
-    }
-    .memo-toggle-hint {
-      font-size: 0.8rem;
-      color: #94a3b8;
-      font-weight: 500;
-    }
-    .memo-drawer-body {
-      display: none;
-      margin-top: 14px;
-    }
-    .memo-drawer-body.open { display: block; }
+    /* Memo 그리드 */
     .memo-list {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
@@ -249,7 +280,11 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 10px;
+      cursor: grab;
+      transition: background 0.15s, transform 0.15s, opacity 0.15s;
     }
+    .memo-card:hover { background: #3b495e; }
+    .memo-card:active { cursor: grabbing; }
     .memo-card-head {
       display: flex;
       justify-content: space-between;
@@ -275,12 +310,14 @@
       max-height: 180px;
       overflow-y: auto;
       line-height: 1.5;
+      cursor: text;
+      user-select: text;
     }
     .memo-thumbs {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 4px;
+      margin-top: 6px;
     }
     .memo-thumb {
       width: 68px;
@@ -297,12 +334,29 @@
       border-color: #f8fafc;
     }
 
+    /* 드래그 앤 드롭 시각 효과 */
+    .dragging {
+      opacity: 0.42 !important;
+      transform: scale(0.98) !important;
+    }
+    .admin-card-wrap.drag-over,
+    .memo-card.drag-over {
+      outline: 2px dashed #60a5fa;
+      outline-offset: 2px;
+      background: #42526b !important;
+    }
+    .work-card.drag-over {
+      outline: 2px dashed var(--accent);
+      outline-offset: 2px;
+      background: #fdfbf9 !important;
+    }
+
     /* 작품 그리드 */
     .works-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(430px, 1fr));
       gap: 20px;
-      margin-bottom: 48px;
+      margin-bottom: 44px;
     }
     .work-card {
       background: var(--card);
@@ -313,7 +367,10 @@
       gap: 20px;
       box-shadow: 0 2px 8px rgba(0,0,0,0.03);
       position: relative;
+      transition: transform 0.15s, opacity 0.15s;
     }
+    .work-card.admin-draggable { cursor: grab; }
+    .work-card.admin-draggable:active { cursor: grabbing; }
     .cover-wrap {
       flex-shrink: 0;
       width: 120px;
@@ -368,6 +425,7 @@
     }
     .work-admin-bar {
       display: flex;
+      align-items: center;
       gap: 6px;
       flex-shrink: 0;
     }
@@ -530,6 +588,29 @@
       border-radius: 16px;
       color: var(--sub);
       font-size: 0.92rem;
+    }
+
+    /* 순서 저장 알림 토스트 */
+    .save-toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.22);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 200;
+    }
+    .save-toast.show {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     /* 모달 공통 */
@@ -721,84 +802,117 @@
       .guestbook-section { padding: 20px 16px; }
       .gb-form input[type="text"] { width: 100%; }
       .memo-list { grid-template-columns: 1fr; }
+      .admin-tab-btn { padding: 11px 12px; font-size: 0.85rem; }
     }
   </style>
 </head>
 <body>
 
   <header>
-    <div class="brand">☕ 쿼카선생의 서재</div>
+    <div class="brand">
+      <img src="icon1.png?v=1" alt="" onerror="this.style.display='none'" />
+      <span>쿼카선생의 서재</span>
+    </div>
     <button id="adminToggleBtn" class="admin-btn" onclick="handleAdminClick()">관리자 모드</button>
   </header>
 
+  <!-- 관리자 로그인 시 상단에 표시되는 4개 탭 바 -->
+  <nav class="admin-tab-bar" id="adminTabBar">
+    <div class="admin-tab-inner">
+      <button type="button" class="admin-tab-btn active" data-tab="works" onclick="switchAdminTab('works')">
+        📚 연재 및 출간 작품 <span class="tab-badge" id="tabWorksBadge">0</span>
+      </button>
+      <button type="button" class="admin-tab-btn" data-tab="guestbook" onclick="switchAdminTab('guestbook')">
+        💬 방명록 <span class="tab-badge" id="tabGbBadge">0</span>
+      </button>
+      <button type="button" class="admin-tab-btn" data-tab="workspace" onclick="switchAdminTab('workspace')">
+        🔐 Work Space <span class="tab-badge" id="tabToolsBadge">0</span>
+      </button>
+      <button type="button" class="admin-tab-btn" data-tab="memo" onclick="switchAdminTab('memo')">
+        📝 Memo <span class="tab-badge" id="tabMemoBadge">0</span>
+      </button>
+    </div>
+  </nav>
+
   <main>
-    <!-- 관리자 로그인 시에만 열리는 개인 작업 허브 -->
-    <section id="admin-panel">
+    <!-- 1번 탭: 연재 및 출간 작품 (일반 방문자에게도 기본 노출) -->
+    <div id="section-works" class="tab-section">
+      <section class="hero">
+        <span class="hero-badge">작가 포트폴리오 & 연재 공간</span>
+        <h1>안녕하세요, 쿼카선생입니다.</h1>
+        <p>이야기를 짓고 기록하는 공간입니다. 원하시는 연재 플랫폼을 선택해 작품을 감상해 보세요.</p>
+      </section>
+
       <div class="section-header">
-        <div class="section-title">🔐 관리자 전용 워크스페이스 (새 탭 열기)</div>
-        <button class="btn btn-light btn-sm" onclick="openToolModal()">+ 바로가기 추가</button>
+        <div class="section-title">
+          📚 연재 및 출간 작품
+          <span class="drag-tip" id="worksDragTip" style="display:none; color:#656d76;">· 카드를 끌어 순서 변경</span>
+        </div>
+        <button id="addWorkBtn" class="btn btn-primary" style="display:none;" onclick="openWorkModal()">+ 새 작품 등록</button>
       </div>
-      <div class="admin-grid" id="adminGrid"></div>
+      <div class="works-grid" id="worksGrid">
+        <div class="empty-state">작품 목록을 불러오는 중입니다...</div>
+      </div>
+    </div>
 
-      <!-- 바로가기 아래 펼침 메뉴: 관리자 전용 메모장 -->
-      <div class="admin-memo-divider">
-        <div class="memo-drawer-bar" onclick="toggleMemoDrawer()">
-          <div class="memo-drawer-left">
-            <span>📝 관리자 전용 메모장</span>
-            <span class="memo-count-badge" id="memoCountBadge">0</span>
-            <span class="memo-toggle-hint" id="memoToggleHint">▼ 펼치기</span>
+    <!-- 2번 탭: 방명록 (일반 방문자에게도 기본 노출) -->
+    <div id="section-guestbook" class="tab-section">
+      <section class="guestbook-section">
+        <div class="section-header" style="margin-bottom: 14px;">
+          <div class="section-title">💬 방명록 <span id="gbCount" style="font-size:0.9rem; color:var(--sub); font-weight:500;"></span></div>
+        </div>
+
+        <div class="gb-form">
+          <div class="gb-form-row">
+            <input type="text" id="gbAuthor" maxlength="30" placeholder="닉네임 (최대 30자)" />
           </div>
-          <button type="button" class="btn btn-light btn-sm" onclick="event.stopPropagation(); openMemoModal()">+ 새 메모</button>
+          <textarea id="gbContent" maxlength="500" placeholder="작품 감상이나 응원 메시지를 자유롭게 남겨주세요! (최대 500자)"></textarea>
+          <div class="error-msg" id="gbError" style="margin-top:0;"></div>
+          <div class="gb-form-footer">
+            <span class="gb-hint">로그인 없이 누구나 글을 남길 수 있습니다.</span>
+            <button class="btn btn-primary" id="gbSubmitBtn" onclick="submitGuestbook()">글 남기기</button>
+          </div>
         </div>
 
-        <div class="memo-drawer-body" id="memoDrawerBody">
-          <div class="memo-list" id="memoList"></div>
+        <div class="gb-list" id="gbList">
+          <div style="text-align:center; color:var(--sub); padding:20px 0; font-size:0.9rem;">방명록을 불러오는 중입니다...</div>
         </div>
-      </div>
-    </section>
-
-    <!-- 일반 방문자용 쿼카선생 작가 소개 -->
-    <section class="hero">
-      <span class="hero-badge">작가 포트폴리오 & 연재 공간</span>
-      <h1>안녕하세요, 쿼카선생입니다.</h1>
-      <p>이야기를 짓고 기록하는 공간입니다. 원하시는 연재 플랫폼을 선택해 작품을 감상해 보세요.</p>
-    </section>
-
-    <!-- 작품 목록 -->
-    <div class="section-header">
-      <div class="section-title">📚 연재 및 출간 작품</div>
-      <button id="addWorkBtn" class="btn btn-primary" style="display:none;" onclick="openWorkModal()">+ 새 작품 등록</button>
-    </div>
-    <div class="works-grid" id="worksGrid">
-      <div class="empty-state">작품 목록을 불러오는 중입니다...</div>
+        <div class="gb-more-wrap" id="gbMoreWrap" style="display:none;">
+          <button class="btn btn-outline btn-sm" onclick="showMoreGuestbook()">이전 글 더 보기</button>
+        </div>
+      </section>
     </div>
 
-    <!-- 방명록 섹션 -->
-    <section class="guestbook-section">
-      <div class="section-header" style="margin-bottom: 14px;">
-        <div class="section-title">💬 방명록 <span id="gbCount" style="font-size:0.9rem; color:var(--sub); font-weight:500;"></span></div>
-      </div>
-
-      <div class="gb-form">
-        <div class="gb-form-row">
-          <input type="text" id="gbAuthor" maxlength="30" placeholder="닉네임 (최대 30자)" />
+    <!-- 3번 탭: Work Space (관리자 전용) -->
+    <div id="section-workspace" class="tab-section hidden">
+      <section class="admin-dark-panel">
+        <div class="section-header">
+          <div class="section-title">
+            🔐 관리자 전용 워크스페이스 (새 탭 열기)
+            <span class="drag-tip">· 카드를 마우스로 끌어 순서 변경</span>
+          </div>
+          <button class="btn btn-light btn-sm" onclick="openToolModal()">+ 바로가기 추가</button>
         </div>
-        <textarea id="gbContent" maxlength="500" placeholder="작품 감상이나 응원 메시지를 자유롭게 남겨주세요! (최대 500자)"></textarea>
-        <div class="error-msg" id="gbError" style="margin-top:0;"></div>
-        <div class="gb-form-footer">
-          <span class="gb-hint">로그인 없이 누구나 글을 남길 수 있습니다.</span>
-          <button class="btn btn-primary" id="gbSubmitBtn" onclick="submitGuestbook()">글 남기기</button>
-        </div>
-      </div>
+        <div class="admin-grid" id="adminGrid"></div>
+      </section>
+    </div>
 
-      <div class="gb-list" id="gbList">
-        <div style="text-align:center; color:var(--sub); padding:20px 0; font-size:0.9rem;">방명록을 불러오는 중입니다...</div>
-      </div>
-      <div class="gb-more-wrap" id="gbMoreWrap" style="display:none;">
-        <button class="btn btn-outline btn-sm" onclick="showMoreGuestbook()">이전 글 더 보기</button>
-      </div>
-    </section>
+    <!-- 4번 탭: Memo (관리자 전용) -->
+    <div id="section-memo" class="tab-section hidden">
+      <section class="admin-dark-panel">
+        <div class="section-header">
+          <div class="section-title">
+            📝 관리자 전용 메모장
+            <span class="drag-tip">· 카드를 마우스로 끌어 순서 변경</span>
+          </div>
+          <button type="button" class="btn btn-light btn-sm" onclick="openMemoModal()">+ 새 메모</button>
+        </div>
+        <div class="memo-list" id="memoList"></div>
+      </section>
+    </div>
   </main>
+
+  <div class="save-toast" id="saveToast">✓ 순서가 저장되었습니다</div>
 
   <footer>
     © 2026 쿼카선생 (tastycoffee.kr). All rights reserved.
@@ -936,14 +1050,14 @@
     </div>
   </div>
 
-  <!-- 5. 관리자 메모 추가 / 수정 모달 (스크린샷 붙여넣기 & 다중 업로드) -->
+  <!-- 5. 관리자 메모 추가 / 수정 모달 -->
   <div class="modal-backdrop" id="memoModal">
     <div class="modal">
       <h2 id="memoModalTitle">📝 새 메모 작성</h2>
       <input type="hidden" id="memoId" />
       <div class="field">
         <label>메모 제목</label>
-        <input type="text" id="memoTitle" placeholder="예: 서버 접속 계정 메모 / 아이디 기록" />
+        <input type="text" id="memoTitle" placeholder="예: 방송용 마이크 / 외장 그래픽 카드" />
       </div>
       <div class="field">
         <label>메모 내용</label>
@@ -990,12 +1104,16 @@
     let cachedGuestbook = [];
     let cachedMemos = [];
     let gbVisibleCount = 10;
-    let isMemoDrawerOpen = false;
+    let activeAdminTab = "works"; // works | guestbook | workspace | memo
+
+    // 드래그 앤 드롭 상태
+    let dragState = { type: null, fromIndex: -1 };
+    let toastTimer = null;
 
     // 메모 모달 임시 이미지 상태
-    let memoExistingImages = []; // [{ path, signedUrl }]
-    let memoPendingFiles = [];   // [{ file, previewUrl }]
-    let memoRemovedPaths = [];   // [path]
+    let memoExistingImages = [];
+    let memoPendingFiles = [];
+    let memoRemovedPaths = [];
 
     function escapeHtml(str) {
       return String(str || "")
@@ -1035,6 +1153,116 @@
       return "plat-default";
     }
 
+    function showToast(msg = "✓ 순서가 저장되었습니다") {
+      const el = document.getElementById("saveToast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 1800);
+    }
+
+    // ==========================
+    // 관리자 상단 탭 전환
+    // ==========================
+    function switchAdminTab(tabName) {
+      activeAdminTab = tabName;
+      sessionStorage.setItem("tasty_admin_tab", tabName);
+
+      document.querySelectorAll(".admin-tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      });
+
+      const sections = {
+        works: document.getElementById("section-works"),
+        guestbook: document.getElementById("section-guestbook"),
+        workspace: document.getElementById("section-workspace"),
+        memo: document.getElementById("section-memo")
+      };
+
+      if (currentUser) {
+        Object.keys(sections).forEach(key => {
+          sections[key].classList.toggle("hidden", key !== tabName);
+        });
+      } else {
+        sections.works.classList.remove("hidden");
+        sections.guestbook.classList.remove("hidden");
+        sections.workspace.classList.add("hidden");
+        sections.memo.classList.add("hidden");
+      }
+    }
+
+    // ==========================
+    // 마우스 드래그 앤 드롭 순서 변경
+    // ==========================
+    function handleDragStart(e, type, index) {
+      dragState = { type, fromIndex: index };
+      e.dataTransfer.effectAllowed = "move";
+      e.dataTransfer.setData("text/plain", String(index));
+      setTimeout(() => {
+        if (e.target && e.target.classList) e.target.classList.add("dragging");
+      }, 0);
+    }
+
+    function handleDragOver(e, type, index) {
+      if (dragState.type !== type || dragState.fromIndex === index) return;
+      e.preventDefault();
+      e.dataTransfer.dropEffect = "move";
+      e.currentTarget.classList.add("drag-over");
+    }
+
+    function handleDragLeave(e) {
+      e.currentTarget.classList.remove("drag-over");
+    }
+
+    async function handleDrop(e, type, toIndex) {
+      e.preventDefault();
+      e.currentTarget.classList.remove("drag-over");
+      const { type: dragType, fromIndex } = dragState;
+      dragState = { type: null, fromIndex: -1 };
+
+      if (dragType !== type || fromIndex < 0 || fromIndex === toIndex) return;
+
+      if (type === "tools") {
+        const [moved] = cachedTools.splice(fromIndex, 1);
+        cachedTools.splice(toIndex, 0, moved);
+        renderAdminTools();
+        await persistOrder("admin_tools", cachedTools);
+      } else if (type === "memos") {
+        const [moved] = cachedMemos.splice(fromIndex, 1);
+        cachedMemos.splice(toIndex, 0, moved);
+        renderAdminMemos();
+        await persistOrder("admin_memos", cachedMemos);
+      } else if (type === "works") {
+        const [moved] = cachedWorks.splice(fromIndex, 1);
+        cachedWorks.splice(toIndex, 0, moved);
+        renderWorks();
+        await persistOrder("works", cachedWorks);
+      }
+    }
+
+    function handleDragEnd(e) {
+      dragState = { type: null, fromIndex: -1 };
+      document.querySelectorAll(".dragging, .drag-over").forEach(el => {
+        el.classList.remove("dragging", "drag-over");
+      });
+    }
+
+    async function persistOrder(tableName, items) {
+      if (!supabaseClient || !currentUser) return;
+      const updates = items.map((item, idx) => {
+        const nextOrder = idx + 1;
+        item.sort_order = nextOrder;
+        return supabaseClient.from(tableName).update({ sort_order: nextOrder }).eq("id", item.id);
+      });
+      const results = await Promise.all(updates);
+      const hasError = results.some(r => r.error);
+      if (hasError) {
+        showToast("⚠️ 순서 저장 중 오류가 발생했습니다");
+      } else {
+        showToast("✓ 순서가 저장되었습니다");
+      }
+    }
+
     // 초기화
     async function init() {
       setupMemoPasteAndDrop();
@@ -1053,6 +1281,11 @@
 
       const { data: { session } } = await supabaseClient.auth.getSession();
       currentUser = session ? session.user : null;
+      const savedTab = sessionStorage.getItem("tasty_admin_tab");
+      if (savedTab && ["works", "guestbook", "workspace", "memo"].includes(savedTab)) {
+        activeAdminTab = savedTab;
+      }
+
       updateAdminUI();
       await Promise.all([loadWorks(), loadGuestbook()]);
       if (currentUser) {
@@ -1080,33 +1313,49 @@
 
     function renderWorks() {
       const grid = document.getElementById("worksGrid");
+      document.getElementById("tabWorksBadge").textContent = String(cachedWorks.length);
+
       if (cachedWorks.length === 0) {
         grid.innerHTML = `<div class="empty-state">등록된 작품이 아직 없습니다.${currentUser ? '<br/>우측 상단의 <b>+ 새 작품 등록</b> 버튼으로 첫 작품을 올려보세요.' : ''}</div>`;
         return;
       }
 
-      grid.innerHTML = cachedWorks.map(w => {
+      grid.innerHTML = cachedWorks.map((w, idx) => {
         const links = Array.isArray(w.links) ? w.links : [];
         const buttonsHtml = links.length > 0
           ? links.map(l => `
               <a class="platform-btn ${getPlatformClass(l.platform)}"
-                 href="${escapeHtml(normalizeUrl(l.url))}" target="_blank" rel="noopener noreferrer">
+                 href="${escapeHtml(normalizeUrl(l.url))}" target="_blank" rel="noopener noreferrer"
+                 onmousedown="if(this.closest('.work-card')) this.closest('.work-card').setAttribute('draggable','false')"
+                 onmouseup="if(this.closest('.work-card') && currentUser) this.closest('.work-card').setAttribute('draggable','true')">
                 ${escapeHtml(l.platform)} ↗
               </a>`).join("")
           : `<span style="font-size:0.8rem; color:#9ca3af;">연재처 준비중</span>`;
 
         const coverHtml = w.cover_url
-          ? `<img src="${escapeHtml(w.cover_url)}" alt="${escapeHtml(w.title)} 표지" />`
+          ? `<img src="${escapeHtml(w.cover_url)}" alt="${escapeHtml(w.title)} 표지" draggable="false" />`
           : `<span>📖<br/>표지 없음</span>`;
 
         const adminBtns = currentUser ? `
-          <div class="work-admin-bar">
+          <div class="work-admin-bar"
+               onmousedown="this.closest('.work-card').setAttribute('draggable','false')"
+               onmouseup="this.closest('.work-card').setAttribute('draggable','true')">
+            <span class="grip-label" style="color:#9ca3af;" title="끌어서 순서 변경">⋮⋮</span>
             <button class="btn btn-light btn-sm" onclick="openWorkModal('${w.id}')">수정</button>
             <button class="btn btn-danger btn-sm" onclick="deleteWork('${w.id}')">삭제</button>
           </div>` : "";
 
+        const dragAttrs = currentUser
+          ? `draggable="true"
+             ondragstart="handleDragStart(event, 'works', ${idx})"
+             ondragover="handleDragOver(event, 'works', ${idx})"
+             ondragleave="handleDragLeave(event)"
+             ondrop="handleDrop(event, 'works', ${idx})"
+             ondragend="handleDragEnd(event)"`
+          : "";
+
         return `
-          <article class="work-card">
+          <article class="work-card ${currentUser ? 'admin-draggable' : ''}" ${dragAttrs}>
             <div class="cover-wrap">${coverHtml}</div>
             <div class="work-body">
               <div>
@@ -1153,6 +1402,7 @@
       const moreWrap = document.getElementById("gbMoreWrap");
 
       countEl.textContent = cachedGuestbook.length > 0 ? `(${cachedGuestbook.length})` : "";
+      document.getElementById("tabGbBadge").textContent = String(cachedGuestbook.length);
 
       if (cachedGuestbook.length === 0) {
         list.innerHTML = `<div style="text-align:center; color:var(--sub); padding:24px 0; font-size:0.9rem;">아직 남겨진 글이 없습니다. 첫 번째 방명록을 남겨보세요!</div>`;
@@ -1296,7 +1546,7 @@
     }
 
     // ==========================
-    // 관리자 전용 도구 영역
+    // Work Space (관리자 바로가기) 영역
     // ==========================
     async function loadAdminTools() {
       const { data, error } = await supabaseClient
@@ -1312,54 +1562,63 @@
 
     function renderAdminTools() {
       const grid = document.getElementById("adminGrid");
+      document.getElementById("tabToolsBadge").textContent = String(cachedTools.length);
+
       if (cachedTools.length === 0) {
         grid.innerHTML = `<div style="color:#94a3b8; font-size:0.9rem;">등록된 바로가기가 없습니다.</div>`;
         return;
       }
-      grid.innerHTML = cachedTools.map(t => `
-        <div class="admin-card-wrap">
-          <a class="admin-card-link" href="${escapeHtml(normalizeUrl(t.url))}" target="_blank" rel="noopener noreferrer">
+      grid.innerHTML = cachedTools.map((t, idx) => `
+        <div class="admin-card-wrap"
+             draggable="true"
+             ondragstart="handleDragStart(event, 'tools', ${idx})"
+             ondragover="handleDragOver(event, 'tools', ${idx})"
+             ondragleave="handleDragLeave(event)"
+             ondrop="handleDrop(event, 'tools', ${idx})"
+             ondragend="handleDragEnd(event)">
+          <a class="admin-card-link" href="${escapeHtml(normalizeUrl(t.url))}" target="_blank" rel="noopener noreferrer" draggable="false">
             <h3>${escapeHtml(t.title)}</h3>
             <p>${escapeHtml(t.description)}</p>
           </a>
           <div class="admin-card-actions">
-            <button class="admin-mini-btn" onclick="openToolModal('${t.id}')">수정</button>
-            <button class="admin-mini-btn del" onclick="deleteTool('${t.id}')">삭제</button>
+            <span class="grip-label" title="마우스로 끌어 순서 변경">⋮⋮ 이동</span>
+            <div style="display:flex; gap:6px;"
+                 onmousedown="this.closest('.admin-card-wrap').setAttribute('draggable','false')"
+                 onmouseup="this.closest('.admin-card-wrap').setAttribute('draggable','true')">
+              <button class="admin-mini-btn" onclick="openToolModal('${t.id}')">수정</button>
+              <button class="admin-mini-btn del" onclick="deleteTool('${t.id}')">삭제</button>
+            </div>
           </div>
         </div>
       `).join("");
     }
 
     // ==========================
-    // 관리자 전용 펼침 메모장 영역
+    // Memo (관리자 전용 메모장) 영역
     // ==========================
-    function toggleMemoDrawer(forceOpen = null) {
-      isMemoDrawerOpen = forceOpen !== null ? forceOpen : !isMemoDrawerOpen;
-      const body = document.getElementById("memoDrawerBody");
-      const hint = document.getElementById("memoToggleHint");
-      if (isMemoDrawerOpen) {
-        body.classList.add("open");
-        hint.textContent = "▲ 접기";
-      } else {
-        body.classList.remove("open");
-        hint.textContent = "▼ 펼치기";
-      }
-    }
-
     async function loadAdminMemos() {
-      const { data, error } = await supabaseClient
+      let { data, error } = await supabaseClient
         .from("admin_memos")
         .select("*")
-        .order("updated_at", { ascending: false })
-        .order("created_at", { ascending: false });
+        .order("sort_order", { ascending: true })
+        .order("updated_at", { ascending: false });
+
+      // sort_order 컬럼 추가 전이라도 정상 동작하도록 폴백 처리
+      if (error) {
+        const fallback = await supabaseClient
+          .from("admin_memos")
+          .select("*")
+          .order("updated_at", { ascending: false });
+        data = fallback.data;
+        error = fallback.error;
+      }
 
       if (error) {
-        document.getElementById("memoList").innerHTML = `<div style="color:#fca5a5; font-size:0.86rem;">메모장을 불러오지 못했습니다. (Supabase에 admin_memos 테이블을 생성했는지 확인해 주세요)</div>`;
+        document.getElementById("memoList").innerHTML = `<div style="color:#fca5a5; font-size:0.86rem;">메모장을 불러오지 못했습니다: ${escapeHtml(error.message)}</div>`;
         return;
       }
 
       const rows = data || [];
-      // 비공개 버킷 이미지에 대해 임시 보안 URL(1시간 유효) 발급
       cachedMemos = await Promise.all(rows.map(async m => {
         const imgs = Array.isArray(m.images) ? m.images : [];
         const resolvedImages = await Promise.all(imgs.map(async img => {
@@ -1376,36 +1635,51 @@
     }
 
     function renderAdminMemos() {
-      const badge = document.getElementById("memoCountBadge");
       const list = document.getElementById("memoList");
-      badge.textContent = String(cachedMemos.length);
+      document.getElementById("tabMemoBadge").textContent = String(cachedMemos.length);
 
       if (cachedMemos.length === 0) {
-        list.innerHTML = `<div style="color:#94a3b8; font-size:0.88rem; padding:10px 4px;">저장된 메모가 없습니다. 우측의 <b>+ 새 메모</b> 버튼을 눌러 메모나 스크린샷을 기록해 보세요.</div>`;
+        list.innerHTML = `<div style="color:#94a3b8; font-size:0.88rem; padding:10px 4px;">저장된 메모가 없습니다. 우측 상단의 <b>+ 새 메모</b> 버튼을 눌러 메모나 스크린샷을 기록해 보세요.</div>`;
         return;
       }
 
-      list.innerHTML = cachedMemos.map(m => {
+      list.innerHTML = cachedMemos.map((m, idx) => {
         const thumbsHtml = m.resolvedImages.length > 0
           ? `<div class="memo-thumbs">${m.resolvedImages.map(img => `
-              <img class="memo-thumb" src="${escapeHtml(img.signedUrl)}" alt="첨부 스크린샷" onclick="openZoomImage('${escapeHtml(img.signedUrl)}')" title="클릭하면 크게 봅니다" />
+              <img class="memo-thumb" src="${escapeHtml(img.signedUrl)}" alt="첨부 스크린샷"
+                   draggable="false"
+                   onmousedown="this.closest('.memo-card').setAttribute('draggable','false')"
+                   onmouseup="this.closest('.memo-card').setAttribute('draggable','true')"
+                   onclick="openZoomImage('${escapeHtml(img.signedUrl)}')" title="클릭하면 크게 봅니다" />
             `).join("")}</div>`
           : "";
 
         return `
-          <div class="memo-card">
+          <div class="memo-card"
+               draggable="true"
+               ondragstart="handleDragStart(event, 'memos', ${idx})"
+               ondragover="handleDragOver(event, 'memos', ${idx})"
+               ondragleave="handleDragLeave(event)"
+               ondrop="handleDrop(event, 'memos', ${idx})"
+               ondragend="handleDragEnd(event)">
             <div>
               <div class="memo-card-head">
                 <div>
-                  <div class="memo-card-title">${escapeHtml(m.title)}</div>
+                  <div class="memo-card-title"><span class="grip-label" style="margin-right:4px;">⋮⋮</span>${escapeHtml(m.title)}</div>
                   <div class="memo-card-date">${formatDate(m.updated_at || m.created_at)}</div>
                 </div>
-                <div style="display:flex; gap:5px; flex-shrink:0;">
+                <div style="display:flex; gap:5px; flex-shrink:0;"
+                     onmousedown="this.closest('.memo-card').setAttribute('draggable','false')"
+                     onmouseup="this.closest('.memo-card').setAttribute('draggable','true')">
                   <button class="admin-mini-btn" onclick="openMemoModal('${m.id}')">수정</button>
                   <button class="admin-mini-btn del" onclick="deleteMemo('${m.id}')">삭제</button>
                 </div>
               </div>
-              ${m.content ? `<div class="memo-card-content" style="margin-top:10px;">${escapeHtml(m.content)}</div>` : ""}
+              ${m.content ? `
+                <div class="memo-card-content" style="margin-top:10px;"
+                     onmousedown="this.closest('.memo-card').setAttribute('draggable','false')"
+                     onmouseup="this.closest('.memo-card').setAttribute('draggable','true')"
+                     onmouseleave="this.closest('.memo-card').setAttribute('draggable','true')">${escapeHtml(m.content)}</div>` : ""}
               ${thumbsHtml}
             </div>
           </div>
@@ -1417,7 +1691,6 @@
       const modal = document.getElementById("memoModal");
       const dropzone = document.getElementById("memoDropzone");
 
-      // 모달이 열려 있을 때 Ctrl+V 이미지 붙여넣기 지원
       modal.addEventListener("paste", e => {
         const items = e.clipboardData && e.clipboardData.items;
         if (!items) return;
@@ -1434,7 +1707,6 @@
         }
       });
 
-      // 드래그 앤 드롭 지원
       dropzone.addEventListener("dragover", e => {
         e.preventDefault();
         dropzone.classList.add("dragover");
@@ -1547,7 +1819,6 @@
       btn.textContent = "저장 중...";
       errEl.style.display = "none";
 
-      // 새 스크린샷 파일들 비공개 버킷에 업로드
       const uploadedPaths = [];
       for (const item of memoPendingFiles) {
         const file = item.file;
@@ -1581,6 +1852,7 @@
         images: finalImages,
         updated_at: new Date().toISOString()
       };
+      if (!id) payload.sort_order = 0;
 
       const { error: dbErr } = id
         ? await supabaseClient.from("admin_memos").update(payload).eq("id", id)
@@ -1602,7 +1874,6 @@
       memoPendingFiles.forEach(p => URL.revokeObjectURL(p.previewUrl));
       memoPendingFiles = [];
       closeModal("memoModal");
-      toggleMemoDrawer(true);
       await loadAdminMemos();
     }
 
@@ -1628,19 +1899,25 @@
 
     // UI 상태 전환
     function updateAdminUI() {
-      const panel = document.getElementById("admin-panel");
+      const tabBar = document.getElementById("adminTabBar");
       const btn = document.getElementById("adminToggleBtn");
       const addWorkBtn = document.getElementById("addWorkBtn");
+      const worksDragTip = document.getElementById("worksDragTip");
+
       if (currentUser) {
-        panel.classList.add("visible");
+        tabBar.classList.add("visible");
         btn.textContent = "관리자 로그아웃";
         btn.classList.add("active");
         addWorkBtn.style.display = "inline-block";
+        worksDragTip.style.display = "inline";
+        switchAdminTab(activeAdminTab);
       } else {
-        panel.classList.remove("visible");
+        tabBar.classList.remove("visible");
         btn.textContent = "관리자 모드";
         btn.classList.remove("active");
         addWorkBtn.style.display = "none";
+        worksDragTip.style.display = "none";
+        switchAdminTab("works");
       }
     }
 
@@ -1687,6 +1964,7 @@
       }
 
       currentUser = data.user;
+      activeAdminTab = "works";
       closeModal("loginModal");
       updateAdminUI();
       renderWorks();
